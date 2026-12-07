@@ -18,8 +18,8 @@ export const site = {
   phone: "0998-274-1442",
   phoneHref: "tel:+639982741442",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://vergelcortez.vercel.app",
-  /** Put your exported CV at /public/resume.pdf (or change this path). */
-  resume: "/resume.pdf",
+  /** Served from /public. */
+  resume: "/Vergel-Cortez-Resume.pdf",
   /**
    * Social links. Leave a value as an empty string to hide it.
    * Fill in your real profile URLs before deploying.
