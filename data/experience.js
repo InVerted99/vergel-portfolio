@@ -1,6 +1,18 @@
 /** Newest first. `kind` drives the icon and the timeline filters. */
 export const experience = [
   {
+    period: "Nov 2026",
+    title: "Flashtastic",
+    org: "Personal Project",
+    kind: "work",
+    description: "Mobile-first flashcard and quiz web app for exam review.",
+    points: [
+      "Built with Next.js, React, and Tailwind CSS; turns pasted reviewers into cards.",
+      "Four study modes, including spaced repetition Review.",
+      "Accounts and set sharing via links and QR codes, using Supabase.",
+    ],
+  },
+  {
     period: "Oct 2026 – Nov 2026",
     title: "Developer, ShelfTrack",
     org: "School Team Project",
@@ -9,6 +21,18 @@ export const experience = [
     points: [
       "Built the librarian dashboard, QR checkout and return, loans, fines, and reservations.",
       "Added a reservation limit per member, covered by PHPUnit feature tests.",
+    ],
+  },
+  {
+    period: "Sep 2026",
+    title: "MD Viewer",
+    org: "Personal Project",
+    kind: "work",
+    description: "Client-side Markdown viewer with syntax highlighting.",
+    points: [
+      "Built with Vite; renders GitHub-style Markdown with highlighting for about 40 languages.",
+      "Dark and light themes, plus an outline that follows the scroll position.",
+      "Drag-and-drop file opening, with sanitized output so embedded scripts never run.",
     ],
   },
   {

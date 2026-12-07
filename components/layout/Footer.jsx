@@ -74,8 +74,7 @@ export function Footer() {
 
       <div className="container-x flex flex-col-reverse items-start justify-between gap-6 border-t border-line py-8 text-sm text-muted sm:flex-row sm:items-center">
         <p>
-          © {year} {site.name}. Designed &amp; built from scratch.{" "}
-          <span className="hidden lg:inline">Psst — try ↑↑↓↓←→←→BA.</span>
+          © {year} {site.name}. Designed &amp; built from scratch.
         </p>
         <Magnetic>
           <button

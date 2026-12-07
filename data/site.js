@@ -29,8 +29,8 @@ export const site = {
     linkedin: "",
     facebook: "",
   },
-  /** Optional portrait at /public/images/portrait.jpg — set to null to use the monogram art. */
-  portrait: null,
+  /** Transparent cut-out portrait — set to null to use the monogram art. */
+  portrait: "/images/portrait-v2.webp",
 };
 export const navLinks = [
   { label: "About", href: "#about" },

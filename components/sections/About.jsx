@@ -35,18 +35,39 @@ function CountUp({ to, suffix }) {
 }
 /** Portrait with a morphing blob mask; swaps to a monogram artwork if no photo is set. */
 function Portrait() {
+  // same fit as the <Image>, so the dimming is clipped to the silhouette only
+  const silhouette = {
+    maskImage: `url(${site.portrait})`,
+    maskSize: "contain",
+    maskPosition: "bottom",
+    maskRepeat: "no-repeat",
+  };
+  // write the cursor into CSS vars directly: no re-render per pointer move
+  const follow = (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty("--x", `${e.clientX - r.left}px`);
+    e.currentTarget.style.setProperty("--y", `${e.clientY - r.top}px`);
+  };
   return (
-    <div className="group relative h-full min-h-[360px] w-full">
+    <div className="group relative h-full min-h-[360px] w-full overflow-hidden rounded-[inherit]">
+      {site.portrait ? (
+          <div onPointerMove={follow} className="absolute inset-x-6 bottom-0 top-6 [--x:50%] [--y:35%]">
+            <Image
+              src={site.portrait}
+              alt={`Portrait of ${site.name}`}
+              fill
+              quality={95}
+              sizes="(min-width: 1024px) 40vw, 100vw"
+              className="object-contain object-bottom"
+            />
+            <div
+              aria-hidden
+              style={silhouette}
+              className="absolute inset-0 bg-[radial-gradient(circle_at_var(--x)_var(--y),rgb(255_255_255/0.12),transparent_90px,rgb(0_0_0/0.7)_190px)] opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+            />
+          </div>
+      ) : (
       <div className="absolute inset-6 overflow-hidden transition-[border-radius,inset] duration-700 [border-radius:42%_58%_63%_37%/41%_44%_56%_59%] group-hover:inset-4 group-hover:[border-radius:58%_42%_38%_62%/55%_61%_39%_45%]">
-        {site.portrait ? (
-          <Image
-            src={site.portrait}
-            alt={`Portrait of ${site.name}`}
-            fill
-            sizes="(min-width: 1024px) 40vw, 100vw"
-            className="object-cover grayscale transition-[filter,transform] duration-700 group-hover:scale-105 group-hover:grayscale-0"
-          />
-        ) : (
           <div
             role="img"
             aria-label={`Monogram artwork for ${site.name}`}
@@ -56,8 +77,8 @@ function Portrait() {
               VC
             </span>
           </div>
-        )}
       </div>
+      )}
       <span className="absolute bottom-6 right-6 rounded-full bg-bg/80 px-3 py-1 font-mono text-[10px] uppercase tracking-widest backdrop-blur">
         Hover me
       </span>
